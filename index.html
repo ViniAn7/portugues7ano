@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Português 7º Ano – Exercícios</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fdf6ec;
+    --card: #ffffff;
+    --primary: #c0392b;
+    --primary-light: #f9e8e6;
+    --accent: #e67e22;
+    --accent2: #2980b9;
+    --green: #27ae60;
+    --purple: #8e44ad;
+    --purple-light: #f5eef8;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --border: #e8ddd0;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--primary);
+    color: white;
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.07);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; left: -30px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  header p {
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+    opacity: 0.85;
+    position: relative;
+  }
+  .badge-row {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+    position: relative;
+  }
+  .badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  /* TEORIA */
+  .teoria-section {
+    max-width: 920px;
+    margin: 2rem auto 0;
+    padding: 0 1.5rem;
+  }
+  .teoria-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media(max-width: 640px){ .teoria-grid { grid-template-columns: 1fr; } }
+
+  .teoria-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.3rem 1.5rem;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .teoria-card.destaque {
+    grid-column: 1 / -1;
+    border-color: var(--purple);
+    border-width: 2px;
+  }
+  .teoria-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    color: var(--primary);
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .teoria-card.destaque h3 { color: var(--purple); }
+  .teoria-card .icon {
+    width: 28px; height: 28px;
+    background: var(--primary-light);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+  .teoria-card.destaque .icon { background: var(--purple-light); }
+  .teoria-card p, .teoria-card li {
+    font-size: 0.86rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .teoria-card ul { padding-left: 1.2rem; }
+  .teoria-card li { margin-bottom: 0.25rem; }
+
+  .tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: var(--primary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 10px;
+    margin: 0.15rem 0.1rem;
+  }
+  .tag.blue   { background: #e8f4fb; color: var(--accent2); }
+  .tag.orange { background: #fef3e2; color: var(--accent); }
+  .tag.green  { background: #e9f7ef; color: var(--green); }
+  .tag.purple { background: var(--purple-light); color: var(--purple); }
+
+  /* Tabela graus */
+  .grau-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.82rem;
+    margin-top: 0.7rem;
+  }
+  .grau-table th {
+    background: var(--purple-light);
+    color: var(--purple);
+    font-weight: 700;
+    padding: 0.4rem 0.6rem;
+    text-align: left;
+    border: 1px solid #ddd;
+  }
+  .grau-table td {
+    padding: 0.38rem 0.6rem;
+    border: 1px solid #eee;
+    color: var(--muted);
+    vertical-align: top;
+  }
+  .grau-table tr:nth-child(even) td { background: #faf7ff; }
+
+  /* EXERCÍCIOS */
+  .exercicios-section {
+    max-width: 920px;
+    margin: 2rem auto 3rem;
+    padding: 0 1.5rem;
+  }
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .section-title span {
+    width: 8px; height: 30px;
+    background: var(--primary);
+    border-radius: 4px;
+    display: inline-block;
+  }
+
+  .exercicio-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+  }
+  .exercicio-card.correct { border-color: var(--green); background: #f0faf4; }
+  .exercicio-card.wrong   { border-color: var(--primary); background: #fdf0ef; }
+
+  .ex-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    margin-bottom: 0.9rem;
+  }
+  .ex-num {
+    background: var(--primary);
+    color: white;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .ex-tema {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .ex-tema.purple { color: var(--purple); }
+  .ex-pergunta {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .ex-pergunta em {
+    color: var(--primary);
+    font-style: normal;
+    font-weight: 700;
+  }
+
+  .opcoes { display: flex; flex-direction: column; gap: 0.45rem; margin-top: 0.4rem; }
+  .opcao {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.55rem 0.9rem;
+    border-radius: 9px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.15s;
+    background: var(--bg);
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    width: 100%;
+  }
+  .opcao:hover { border-color: var(--primary); background: var(--primary-light); }
+  .opcao.selecionada { border-color: var(--accent2); background: #e8f4fb; }
+  .opcao.certa  { border-color: var(--green)!important; background: #e9f7ef!important; color: #1e8449; font-weight: 600; }
+  .opcao.errada { border-color: var(--primary)!important; background: var(--primary-light)!important; color: var(--primary); }
+  .opcao .letra {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .feedback {
+    margin-top: 0.7rem;
+    padding: 0.6rem 0.9rem;
+    border-radius: 9px;
+    font-size: 0.84rem;
+    display: none;
+    line-height: 1.5;
+  }
+  .feedback.show { display: block; }
+  .feedback.certa { background: #e9f7ef; color: #1e8449; border-left: 3px solid var(--green); }
+  .feedback.errada { background: var(--primary-light); color: #922b21; border-left: 3px solid var(--primary); }
+
+  /* Pontuação */
+  .placar {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.5rem;
+    border: 1.5px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .placar-info { font-size: 0.9rem; color: var(--muted); }
+  .placar-info strong { color: var(--text); font-size: 1.1rem; }
+  .placar-bar-wrap { flex: 1; min-width: 140px; }
+  .placar-bar {
+    height: 10px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 0.3rem;
+  }
+  .placar-bar-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .btn-reiniciar {
+    padding: 0.5rem 1.1rem;
+    background: transparent;
+    color: var(--primary);
+    border: 1.5px solid var(--primary);
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .btn-reiniciar:hover { background: var(--primary); color: white; }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 1.5rem; right: 1.5rem;
+    width: 42px; height: 42px;
+    background: var(--primary);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(192,57,43,0.35);
+    font-size: 1.1rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    border: none;
+  }
+  .scroll-top.visible { opacity: 1; pointer-events: all; }
+
+  .novo-badge {
+    display: inline-block;
+    background: var(--purple);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.1rem 0.5rem;
+    border-radius: 8px;
+    margin-left: 0.4rem;
+    vertical-align: middle;
+    letter-spacing: 0.3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📖 Português — 7º Ano</h1>
+  <p>Substantivos · Flexão · Preposições · Locuções · Grau do Adjetivo</p>
+  <div class="badge-row">
+    <span class="badge">Substantivo</span>
+    <span class="badge">Flexão Substantiva</span>
+    <span class="badge">Preposição</span>
+    <span class="badge">Locução Prepositiva</span>
+    <span class="badge">✨ Grau do Adjetivo</span>
+    <span class="badge">20 Exercícios</span>
+  </div>
+</header>
+
+<!-- TEORIA -->
+<div class="teoria-section">
+  <div class="section-title" style="margin-bottom:1rem">
+    <span></span> Resumo Teórico
+  </div>
+  <div class="teoria-grid">
+
+    <div class="teoria-card">
+      <h3><div class="icon">📝</div> Substantivo</h3>
+      <p>Palavra que nomeia seres, objetos, lugares, sentimentos e ideias.</p>
+      <ul style="margin-top:0.5rem">
+        <li><b>Próprio:</b> nomes específicos — <em>Brasil, Maria</em></li>
+        <li><b>Comum:</b> seres em geral — <em>cidade, menina</em></li>
+        <li><b>Concreto:</b> existência real — <em>cadeira, vento</em></li>
+        <li><b>Abstrato:</b> ideia/sentimento — <em>alegria, coragem</em></li>
+        <li><b>Coletivo:</b> grupo — <em>alcateia, cardume</em></li>
+        <li><b>Primitivo:</b> <em>pedra</em> | <b>Derivado:</b> <em>pedreiro</em></li>
+        <li><b>Simples:</b> <em>sol</em> | <b>Composto:</b> <em>girassol</em></li>
+      </ul>
+    </div>
+
+    <div class="teoria-card">
+      <h3><div class="icon">🔄</div> Flexão Substantiva</h3>
+      <p>Os substantivos variam em:</p>
+      <ul style="margin-top:0.5rem">
+        <li><b>Gênero:</b> masculino/feminino — <em>o aluno / a aluna</em></li>
+        <li><b>Número:</b> singular/plural — <em>livro / livros</em></li>
+        <li><b>Grau:</b> aumentativo/diminutivo — <em>casarão / casinha</em></li>
+      </ul>
+      <p style="margin-top:0.5rem"><b>Plurais irregulares:</b></p>
+      <div>
+        <span class="tag">lápis → lápis</span>
+        <span class="tag">mão → mãos</span>
+        <span class="tag">chapéu → chapéus</span>
+        <span class="tag">pão → pães</span>
+      </div>
+    </div>
+
+    <div class="teoria-card">
+      <h3><div class="icon">🔗</div> Preposição</h3>
+      <p>Palavra invariável que liga termos da oração, indicando relação entre eles.</p>
+      <p style="margin-top:0.5rem"><b>Preposições essenciais:</b></p>
+      <div>
+        <span class="tag blue">a</span><span class="tag blue">ante</span><span class="tag blue">após</span>
+        <span class="tag blue">até</span><span class="tag blue">com</span><span class="tag blue">contra</span>
+        <span class="tag blue">de</span><span class="tag blue">desde</span><span class="tag blue">em</span>
+        <span class="tag blue">entre</span><span class="tag blue">para</span><span class="tag blue">por</span>
+        <span class="tag blue">perante</span><span class="tag blue">sem</span><span class="tag blue">sob</span>
+        <span class="tag blue">sobre</span><span class="tag blue">trás</span>
+      </div>
+      <p style="margin-top:0.5rem; font-size:0.82rem"><b>Contração:</b> de+o=do | <b>Crase:</b> a+a=à</p>
+    </div>
+
+    <div class="teoria-card">
+      <h3><div class="icon">🔑</div> Locução Prepositiva</h3>
+      <p>Conjunto de duas ou mais palavras que funcionam como preposição. <b>Sempre termina em preposição.</b></p>
+      <p style="margin-top:0.5rem">Exemplos:</p>
+      <div>
+        <span class="tag orange">abaixo de</span>
+        <span class="tag orange">acima de</span>
+        <span class="tag orange">ao lado de</span>
+        <span class="tag orange">a fim de</span>
+        <span class="tag orange">em frente a</span>
+        <span class="tag orange">por causa de</span>
+        <span class="tag orange">por meio de</span>
+        <span class="tag orange">em vez de</span>
+        <span class="tag orange">além de</span>
+        <span class="tag orange">antes de</span>
+        <span class="tag orange">depois de</span>
+        <span class="tag orange">graças a</span>
+        <span class="tag orange">apesar de</span>
+      </div>
+    </div>
+
+    <!-- CARD NOVO: GRAU DO ADJETIVO -->
+    <div class="teoria-card destaque">
+      <h3>
+        <div class="icon">🌟</div>
+        Flexão de Grau do Adjetivo
+        <span class="novo-badge">NOVO</span>
+      </h3>
+      <p style="margin-bottom:0.7rem">O adjetivo varia de grau para indicar a <b>intensidade</b> de uma qualidade. Há dois graus principais: <b>Comparativo</b> e <b>Superlativo</b>.</p>
+
+      <table class="grau-table">
+        <thead>
+          <tr>
+            <th>Grau</th>
+            <th>Tipo</th>
+            <th>Como se forma</th>
+            <th>Exemplo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="3"><b>Comparativo</b></td>
+            <td>De igualdade</td>
+            <td>tão … quanto / como</td>
+            <td><em>Pedro é tão alto quanto Ana.</em></td>
+          </tr>
+          <tr>
+            <td>De superioridade</td>
+            <td>mais … (do) que</td>
+            <td><em>Maria é mais inteligente que João.</em></td>
+          </tr>
+          <tr>
+            <td>De inferioridade</td>
+            <td>menos … (do) que</td>
+            <td><em>O gato é menos rápido que o carro.</em></td>
+          </tr>
+          <tr>
+            <td rowspan="2"><b>Superlativo</b></td>
+            <td>Relativo de superioridade</td>
+            <td>o/a mais … de/entre</td>
+            <td><em>É o mais bonito da turma.</em></td>
+          </tr>
+          <tr>
+            <td>Relativo de inferioridade</td>
+            <td>o/a menos … de/entre</td>
+            <td><em>É o menos rápido do grupo.</em></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Absoluto analítico</td>
+            <td>muito + adjetivo</td>
+            <td><em>Ela é muito bonita.</em></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>Absoluto sintético</td>
+            <td>adjetivo + sufixo (-íssimo, -érrimo)</td>
+            <td><em>Ela é belíssima. / paupérrimo</em></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p style="margin-top:0.8rem"><b>Formas superlativas irregulares (sintéticas):</b></p>
+      <div style="margin-top:0.3rem">
+        <span class="tag purple">bom → ótimo / boníssimo</span>
+        <span class="tag purple">mau → péssimo / malíssimo</span>
+        <span class="tag purple">grande → máximo / grandíssimo</span>
+        <span class="tag purple">pequeno → mínimo / pequeníssimo</span>
+        <span class="tag purple">fácil → facílimo</span>
+        <span class="tag purple">difícil → dificílimo</span>
+        <span class="tag purple">pobre → paupérrimo</span>
+        <span class="tag purple">áspero → aspérrimo</span>
+        <span class="tag purple">livre → libérrimo</span>
+        <span class="tag purple">amigo → amicíssimo</span>
+      </div>
+
+      <p style="margin-top:0.8rem; font-size:0.84rem; color:var(--muted)">
+        💡 <b>Atenção:</b> O superlativo absoluto sintético não compara com ninguém — apenas intensifica a qualidade ao máximo. Ex.: <em>"O filme é longuíssimo"</em> não compara com outro filme.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXERCÍCIOS -->
+<div class="exercicios-section">
+  <div class="section-title">
+    <span></span> Lista de Exercícios
+  </div>
+
+  <div class="placar">
+    <div class="placar-info">
+      Acertos: <strong id="acertos">0</strong> / <span id="total">20</span>
+    </div>
+    <div class="placar-bar-wrap">
+      <div style="font-size:0.78rem; color:var(--muted)">Progresso</div>
+      <div class="placar-bar"><div class="placar-bar-fill" id="barraProgresso"></div></div>
+    </div>
+    <button class="btn-reiniciar" onclick="reiniciar()">🔄 Reiniciar</button>
+  </div>
+
+  <div id="lista-exercicios"></div>
+</div>
+
+<button class="scroll-top" id="scrollBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const exercicios = [
+  // 1-3: SUBSTANTIVO
+  {
+    tema: 'Tipos de Substantivo', temaCor: '',
+    pergunta: 'Qual das palavras abaixo é um substantivo <em>abstrato</em>?',
+    opcoes: ['caderno', 'liberdade', 'Brasília', 'cardume'],
+    gabarito: 1,
+    explicacao: '"Liberdade" é abstrato pois nomeia um sentimento/ideia, sem existência física concreta.'
+  },
+  {
+    tema: 'Tipos de Substantivo', temaCor: '',
+    pergunta: 'A palavra <em>boiada</em> é um substantivo:',
+    opcoes: ['primitivo e simples', 'coletivo e derivado', 'abstrato e composto', 'próprio e simples'],
+    gabarito: 1,
+    explicacao: '"Boiada" é coletivo (grupo de bois) e derivado, formado a partir de "boi" + sufixo "-ada".'
+  },
+  {
+    tema: 'Tipos de Substantivo', temaCor: '',
+    pergunta: 'Qual alternativa apresenta apenas substantivos <em>concretos</em>?',
+    opcoes: ['amor, saudade, tristeza', 'mesa, cadeira, vento', 'coragem, fé, esperança', 'Brasil, alegria, pedra'],
+    gabarito: 1,
+    explicacao: 'Mesa, cadeira e vento são concretos: existem de forma tangível ou como fenômeno físico.'
+  },
+  // 4-6: FLEXÃO SUBSTANTIVA
+  {
+    tema: 'Flexão: Número', temaCor: '',
+    pergunta: 'Qual é o plural correto de <em>cidadão</em>?',
+    opcoes: ['cidadões', 'cidadãos', 'cidadães', 'cidadãs'],
+    gabarito: 1,
+    explicacao: 'O plural de "cidadão" é "cidadãos". Palavras terminadas em -ão têm plurais variados: -ãos, -ães ou -ões.'
+  },
+  {
+    tema: 'Flexão: Gênero', temaCor: '',
+    pergunta: 'Qual é o feminino correto de <em>cônjuge</em>?',
+    opcoes: ['cônjuga', 'cônjugessa', 'cônjuge (não varia)', 'a cônjuge'],
+    gabarito: 2,
+    explicacao: '"Cônjuge" é substantivo epiceno: não varia no gênero. Usa-se artigo para indicar o sexo: "o cônjuge / a cônjuge".'
+  },
+  {
+    tema: 'Flexão: Grau (Substantivo)', temaCor: '',
+    pergunta: 'Na frase "Que <em>carão</em> esse menino tem!", o substantivo está no grau:',
+    opcoes: ['diminutivo sintético', 'aumentativo analítico', 'aumentativo sintético', 'diminutivo analítico'],
+    gabarito: 2,
+    explicacao: '"Carão" usa o sufixo "-ão" para expressar tamanho/intensidade: aumentativo sintético.'
+  },
+  // 7-9: PREPOSIÇÃO
+  {
+    tema: 'Preposição', temaCor: '',
+    pergunta: 'Em "Saí <em>de</em> casa <em>sem</em> guarda-chuva", quantas preposições há?',
+    opcoes: ['nenhuma', 'uma (de)', 'duas (de e sem)', 'três'],
+    gabarito: 2,
+    explicacao: '"De" e "sem" são ambas preposições essenciais. "De" indica procedência; "sem" indica privação.'
+  },
+  {
+    tema: 'Preposição – Contração', temaCor: '',
+    pergunta: 'Qual é a contração correta de <em>em + uma</em>?',
+    opcoes: ['ena', 'numa', 'ema', 'numas'],
+    gabarito: 1,
+    explicacao: '"em + uma = numa". As contrações da preposição "em" com artigos: em+o=no, em+a=na, em+um=num, em+uma=numa.'
+  },
+  {
+    tema: 'Preposição', temaCor: '',
+    pergunta: 'Assinale a alternativa em que a palavra destacada é uma <em>preposição acidental</em> (palavra de outra classe que pode funcionar como preposição):',
+    opcoes: ['"Fui <em>até</em> a escola."', '"Cheguei <em>durante</em> a aula."', '"Vim <em>de</em> ônibus."', '"Fale <em>com</em> ela."'],
+    gabarito: 1,
+    explicacao: '"Durante" é preposição acidental: originalmente é uma forma verbal (particípio de "durar"), mas passou a funcionar como preposição.'
+  },
+  // 10-12: LOCUÇÃO PREPOSITIVA
+  {
+    tema: 'Locução Prepositiva', temaCor: '',
+    pergunta: 'Na frase "Fiz isso <em>por meio de</em> muito esforço", a locução prepositiva indica:',
+    opcoes: ['causa', 'instrumento/meio', 'finalidade', 'lugar'],
+    gabarito: 1,
+    explicacao: '"Por meio de" indica o instrumento ou meio pelo qual algo foi realizado.'
+  },
+  {
+    tema: 'Locução Prepositiva', temaCor: '',
+    pergunta: 'Qual expressão NÃO é locução prepositiva?',
+    opcoes: ['em cima de', 'apesar de', 'por isso', 'em vez de'],
+    gabarito: 2,
+    explicacao: '"Por isso" é locução conjuntiva conclusiva, não prepositiva. Locuções prepositivas sempre terminam em preposição.'
+  },
+  {
+    tema: 'Locução Prepositiva', temaCor: '',
+    pergunta: '"<em>Graças a</em> sua dedicação, ela passou na prova." A locução prepositiva indica:',
+    opcoes: ['oposição', 'tempo', 'causa/motivo', 'lugar'],
+    gabarito: 2,
+    explicacao: '"Graças a" introduz a causa de um resultado positivo: a dedicação foi o motivo da aprovação.'
+  },
+  // 13-20: GRAU DO ADJETIVO (8 questões)
+  {
+    tema: 'Grau do Adjetivo', temaCor: 'purple',
+    pergunta: 'Identifique o grau do adjetivo em: "Lucas é <em>mais estudioso do que</em> Pedro."',
+    opcoes: ['Comparativo de igualdade', 'Comparativo de superioridade', 'Superlativo relativo', 'Superlativo absoluto sintético'],
+    gabarito: 1,
+    explicacao: 'A estrutura "mais … do que" forma o comparativo de superioridade: Lucas supera Pedro na qualidade de ser estudioso.'
+  },
+  {
+    tema: 'Grau do Adjetivo', temaCor: 'purple',
+    pergunta: 'Na frase "Esta prova é <em>dificílima</em>", o adjetivo está no grau:',
+    opcoes: ['Comparativo de superioridade', 'Superlativo relativo de superioridade', 'Superlativo absoluto sintético', 'Superlativo absoluto analítico'],
+    gabarito: 2,
+    explicacao: '"Dificílima" usa o sufixo "-íssima" (forma irregular de "difícil") para intensificar sem comparação: superlativo absoluto sintético.'
+  },
+  {
+    tema: 'Grau do Adjetivo', temaCor: 'purple',
+    pergunta: 'Qual é o superlativo absoluto sintético de <em>bom</em>?',
+    opcoes: ['boníssimo / ótimo', 'muito bom', 'o melhor de todos', 'bonérrimo'],
+    gabarito: 0,
+    explicacao: '"Boníssimo" (regular) e "ótimo" (irregular) são os superlativos absolutos sintéticos de "bom".'
+  },
+  {
+    tema: 'Grau do Adjetivo', temaCor: 'purple',
+    pergunta: '"Ela é <em>tão generosa quanto</em> a professora." Esse é um comparativo de:',
+    opcoes: ['superioridade', 'inferioridade', 'igualdade', 'superlativo relativo'],
+    gabarito: 2,
+    explicacao: 'A estrutura "tão … quanto/como" indica que as duas pessoas possuem a mesma qualidade: comparativo de igualdade.'
+  },
+  {
+    tema: 'Grau do Adjetivo', temaCor: 'purple',
+    pergunta: '"João é o <em>menos organizado da</em> equipe." Que grau é esse?',
+    opcoes: ['Comparativo de inferioridade', 'Superlativo relativo de inferioridade', 'Superlativo absoluto analítico', 'Comparativo de igualdade'],
+    gabarito: 1,
+    explicacao: '"O menos … da/do/de" indica que João ocupa a posição mais baixa dentro de um grupo: superlativo relativo de inferioridade.'
+  },
+  {
+    tema: 'Grau do Adjetivo', temaCor: 'purple',
+    pergunta: 'A forma correta do superlativo absoluto sintético de <em>fácil</em> é:',
+    opcoes: ['facilíssimo', 'facílimo', 'fácilíssimo', 'facilimo'],
+    gabarito: 1,
+    explicacao: 'Adjetivos terminados em -il com acento (fácil, difícil, ágil) formam superlativo em -ílimo: "facílimo", "dificílimo", "agílimo".'
+  },
+  {
+    tema: 'Grau do Adjetivo', temaCor: 'purple',
+    pergunta: '"O apartamento é <em>muito pequeno</em>." Qual grau está sendo usado?',
+    opcoes: ['Comparativo de inferioridade', 'Superlativo absoluto sintético', 'Superlativo absoluto analítico', 'Superlativo relativo de superioridade'],
+    gabarito: 2,
+    explicacao: '"Muito + adjetivo" é a forma analítica do superlativo absoluto: não compara com nenhum outro elemento.'
+  },
+  {
+    tema: 'Grau do Adjetivo – Revisão', temaCor: 'purple',
+    pergunta: 'Analise: "Ana é <em>menos paciente que</em> Carla, mas é <em>a mais dedicada da</em> turma." Há nessa frase:',
+    opcoes: [
+      'dois comparativos de inferioridade',
+      'um comparativo de inferioridade e um superlativo relativo de superioridade',
+      'dois superlativos absolutos',
+      'um comparativo de igualdade e um superlativo relativo'
+    ],
+    gabarito: 1,
+    explicacao: '"Menos … que" = comparativo de inferioridade. "A mais … da turma" = superlativo relativo de superioridade (posição dentro de um grupo).'
+  }
+];
+
+const letras = ['A', 'B', 'C', 'D'];
+let acertos = 0;
+
+function renderizar() {
+  acertos = 0;
+  const lista = document.getElementById('lista-exercicios');
+  lista.innerHTML = '';
+  exercicios.forEach((ex, i) => {
+    const card = document.createElement('div');
+    card.className = 'exercicio-card';
+    card.id = `ex-${i}`;
+
+    let opcoesHTML = ex.opcoes.map((op, j) =>
+      `<button class="opcao" id="op-${i}-${j}" onclick="escolher(${i},${j})">
+        <span class="letra">${letras[j]}</span>${op}
+      </button>`
+    ).join('');
+
+    card.innerHTML = `
+      <div class="ex-header">
+        <div class="ex-num">${i+1}</div>
+        <div style="flex:1">
+          <div class="ex-tema ${ex.temaCor}">${ex.tema}</div>
+          <div class="ex-pergunta">${ex.pergunta}</div>
+        </div>
+      </div>
+      <div class="opcoes">${opcoesHTML}</div>
+      <div class="feedback" id="fb-${i}"></div>
+    `;
+    lista.appendChild(card);
+  });
+  atualizarPlacar();
+}
+
+function escolher(exIdx, opIdx) {
+  const ex = exercicios[exIdx];
+  const card = document.getElementById(`ex-${exIdx}`);
+  if (card.dataset.respondida) return;
+  card.dataset.respondida = 'true';
+
+  const correta = ex.gabarito === opIdx;
+  const fb = document.getElementById(`fb-${exIdx}`);
+
+  ex.opcoes.forEach((_, j) => {
+    const btn = document.getElementById(`op-${exIdx}-${j}`);
+    btn.style.pointerEvents = 'none';
+    if (j === ex.gabarito) btn.classList.add('certa');
+    else if (j === opIdx && !correta) btn.classList.add('errada');
+  });
+
+  fb.textContent = (correta ? '✅ Correto! ' : '❌ Errado. ') + ex.explicacao;
+  fb.className = `feedback show ${correta ? 'certa' : 'errada'}`;
+
+  if (correta) { acertos++; card.classList.add('correct'); }
+  else { card.classList.add('wrong'); }
+  atualizarPlacar();
+}
+
+function atualizarPlacar() {
+  document.getElementById('acertos').textContent = acertos;
+  document.getElementById('barraProgresso').style.width = (acertos / exercicios.length * 100) + '%';
+}
+
+function reiniciar() {
+  renderizar();
+}
+
+window.addEventListener('scroll', () => {
+  document.getElementById('scrollBtn').classList.toggle('visible', window.scrollY > 300);
+});
+
+renderizar();
+</script>
+</body>
+</html>
